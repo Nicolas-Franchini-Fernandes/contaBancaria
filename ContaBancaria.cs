@@ -4,27 +4,35 @@ public class ContaBancaria
     // ATRIBUTOS: Representam os dados ou características da conta bancária.
     public string Titular;
     public double Saldo;
+    // MÉTODOS: Definem os comportamentos ou ações que uma ContaBancaria pode realizar.
 
-    // CONSTRUTOR: Método especial executado automaticamente ao criar uma nova conta (usando 'new').
-    // Recebe o nome do titular e inicializa o saldo zerado.
     public ContaBancaria(string titular)
     {
         Titular = titular;
         Saldo = 0;
     }
 
-    // MÉTODOS: Definem os comportamentos ou ações que uma ContaBancaria pode realizar.
-
     // Método para realizar depósitos, somando o valor informado ao saldo atual.
     public void Depositar(double valor)
     {
-        Saldo += valor;
+        if (valor>= 0)
+        {
+            Saldo += valor;
+        }
+        else
+        {
+            Console.WriteLine("O valor de depósito não pode ser negativo!");
+        }
     }
 
     // Método para realizar saques, verificando primeiro se há saldo suficiente.
     public void Sacar(double valor)
     {
-        if (Saldo >= valor)
+        if (valor <= 0)
+        {
+            Console.WriteLine("O valor de saque deve ser positivo!");
+        }
+        else if (valor <= Saldo)
         {
             Saldo -= valor;
         }
@@ -37,7 +45,9 @@ public class ContaBancaria
     // Método para exibir o nome do titular e o saldo formatado em reais.
     public void ExibirSaldo()
     {
+        Console.WriteLine("==========================");
         Console.WriteLine($"Titular: {Titular}");
         Console.WriteLine($"Saldo atual: R$ {Saldo:0.00}");
+        Console.WriteLine("==========================");
     }
 }
